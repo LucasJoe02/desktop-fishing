@@ -1,0 +1,285 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: transparent;
+  overflow: hidden;
+  width: 180px;
+  height: 280px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+#game {
+  width: 180px;
+  height: 280px;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+/* ── Sky ── */
+#sky {
+  position: absolute;
+  top: 0; left: 0;
+  width: 180px; height: 152px;
+  background: linear-gradient(180deg, #02020f 0%, #070d2e 55%, #101e50 100%);
+}
+
+#moon {
+  position: absolute;
+  top: 16px; right: 20px;
+  width: 26px; height: 26px;
+  background: radial-gradient(circle at 38% 38%, #ffffd8, #e8c840);
+  border-radius: 50%;
+  box-shadow: 0 0 10px 3px rgba(255,255,160,0.35), 0 0 28px 8px rgba(255,240,80,0.12);
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0%   { opacity: .15; transform: scale(.6); }
+  100% { opacity: 1;   transform: scale(1.3); }
+}
+
+/* ── Lantern glow ── */
+#lantern-glow {
+  position: absolute;
+  top: 105px; left: 0;
+  width: 130px; height: 70px;
+  background: radial-gradient(ellipse at 38% 70%, rgba(255,170,30,.13) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Water ── */
+#water {
+  position: absolute;
+  top: 150px; left: 0;
+  width: 180px; height: 90px;
+  background: linear-gradient(180deg, #0c2660 0%, #060f2a 100%);
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  left: -100%;
+  width: 300%;
+  height: 7px;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(70,130,230,.22) 18%,
+    transparent 36%, rgba(70,130,230,.18) 54%,
+    transparent 72%, rgba(70,130,230,.22) 90%, transparent 100%
+  );
+  animation: wave-slide linear infinite;
+}
+.wave:nth-child(1) { animation-duration: 4s;  top: 3px;  }
+.wave:nth-child(2) { animation-duration: 6.5s; top: 18px; opacity: .7; }
+.wave:nth-child(3) { animation-duration: 10s;  top: 34px; opacity: .45; }
+
+@keyframes wave-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(33.33%); }
+}
+
+/* Moon reflection */
+#water::before {
+  content: '';
+  position: absolute;
+  top: 4px; right: 26px;
+  width: 8px; height: 44px;
+  background: linear-gradient(180deg, rgba(255,255,180,.14), transparent);
+  border-radius: 50%;
+}
+
+.sparkle {
+  position: absolute;
+  top: 5px;
+  width: 2px; height: 2px;
+  background: rgba(200,220,255,.7);
+  border-radius: 50%;
+  animation: sparkle-fade 3s ease-in-out infinite;
+}
+
+@keyframes sparkle-fade {
+  0%, 100% { opacity: 0; transform: scale(.5); }
+  50%       { opacity: .9; transform: scale(1.8); }
+}
+
+/* ── Dock ── */
+#dock-surface {
+  position: absolute;
+  top: 147px; left: 0;
+  width: 92px; height: 10px;
+  background: linear-gradient(180deg, #8a6035, #5c3d1e);
+  border-radius: 0 3px 3px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,.5);
+  z-index: 3;
+}
+
+#dock-post-1 {
+  position: absolute;
+  top: 157px; left: 10px;
+  width: 7px; height: 20px;
+  background: #4a2f0e;
+  border-radius: 0 0 2px 2px;
+  z-index: 3;
+}
+
+#dock-post-2 {
+  position: absolute;
+  top: 157px; left: 52px;
+  width: 7px; height: 24px;
+  background: #4a2f0e;
+  border-radius: 0 0 2px 2px;
+  z-index: 3;
+}
+
+/* ── Fishing SVG ── */
+#fishing-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 180px; height: 280px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ── SVG character group ── */
+#char-group {
+  filter: drop-shadow(0 0 5px rgba(255,170,30,.2));
+  transition: filter .3s;
+}
+
+#char-group.excited {
+  animation: char-bounce .28s ease-in-out infinite;
+  filter: drop-shadow(0 0 9px rgba(255,220,60,.7));
+}
+
+@keyframes char-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+/* ── Bite indicator ── */
+#bite-ind {
+  position: absolute;
+  top: 88px; left: 20px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffdd00;
+  text-shadow: 0 0 8px #ff8800, 0 0 18px #ff4400;
+  display: none;
+  z-index: 10;
+  animation: bite-pulse .4s ease-in-out infinite alternate;
+}
+
+#bite-ind.show { display: block; }
+
+@keyframes bite-pulse {
+  from { transform: scale(1) translateY(0); }
+  to   { transform: scale(1.5) translateY(-4px); }
+}
+
+/* ── Catch notification ── */
+#catch-notif {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) scale(.5);
+  opacity: 0;
+  background: rgba(4, 12, 35, .94);
+  border: 1px solid rgba(100,170,255,.35);
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: center;
+  min-width: 130px;
+  z-index: 20;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,.6), 0 0 14px rgba(80,150,255,.15);
+}
+
+#catch-notif.show {
+  animation: notif-pop .4s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+
+#catch-notif.hide {
+  animation: notif-fade .3s ease-in forwards;
+}
+
+@keyframes notif-pop {
+  from { transform: translateX(-50%) scale(.5); opacity: 0; }
+  to   { transform: translateX(-50%) scale(1);  opacity: 1; }
+}
+
+@keyframes notif-fade {
+  from { transform: translateX(-50%) scale(1);   opacity: 1; }
+  to   { transform: translateX(-50%) scale(.85); opacity: 0; }
+}
+
+#cn-emoji { font-size: 30px; line-height: 1.2; }
+#cn-name  { color: #ffd700; font-size: 12px; font-weight: 700; margin-top: 4px; }
+#cn-size  { color: #99aacc; font-size: 10px; margin-top: 2px; }
+#cn-new   { color: #00ff99; font-size: 9px;  font-weight: 700; margin-top: 4px; display: none; }
+#cn-new.show { display: block; }
+
+/* ── Status bar ── */
+#status-bar {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 180px; height: 40px;
+  background: rgba(3, 8, 22, .88);
+  border-top: 1px solid rgba(255,255,255,.07);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 6px;
+  z-index: 15;
+  cursor: grab;
+}
+
+#status-bar.dragging { cursor: grabbing; }
+
+#status-text {
+  flex: 1;
+  color: #8899bb;
+  font-size: 10px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+#status-text.bite-text {
+  color: #ffdd44;
+  font-weight: 700;
+  animation: status-flash .5s ease-in-out infinite alternate;
+}
+
+@keyframes status-flash {
+  from { color: #ffdd44; }
+  to   { color: #ff8822; }
+}
+
+#collection-btn,
+#quit-btn {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 6px;
+  color: #ccd;
+  font-size: 13px;
+  width: 26px; height: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, border-color .15s;
+  flex-shrink: 0;
+}
+
+#collection-btn:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.3); }
+#quit-btn:hover       { background: rgba(220,60,60,.35);  border-color: rgba(220,80,80,.5); color: #ff9999; }
